@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="An interactive field report on phishing in 2026, the Malone Lam bitcoin theft, and what to watch in 2027.">
+  <meta name="description" content="An interactive field report on how phishing reaches people, why scams seem believable, and what the 2026 evidence tells us heading into 2027.">
   <meta name="author" content="Ali0w-KEEPTHENORMALNAME">
   <title>False Signal — Phishing in 2026</title>
   <style>
@@ -79,13 +79,11 @@
     details[open] summary { color: var(--crimson); }
     .detail { padding: 0 1rem 1rem; }
     .detail > * + * { margin-top: .6rem; }
-    .detail a, .refs a { overflow-wrap: anywhere; }
+    .detail a { overflow-wrap: anywhere; }
     .quiz { padding: 1rem; border: 1px solid var(--line); }
     .quiz button { text-align: left; }
     .quiz .tabs { margin-top: .8rem; }
     .quiz-output { min-height: 3.3em; color: var(--crimson); }
-    .refs { margin: .25rem 0 0; padding-left: 1.25rem; }
-    .refs li + li { margin-top: .55rem; }
     footer { border-top: 1px solid var(--line); padding-block: 1.75rem; color: var(--muted); }
     @media (max-width: 720px) {
       .hero, .section { grid-template-columns: 1fr; }
@@ -105,56 +103,54 @@
   <header class="wrap top" id="top">
     <a class="brand" href="#top"><span aria-hidden="true">◆</span>FALSE SIGNAL</a>
     <nav aria-label="Report sections">
-      <a href="#lam">The Lam case</a><a href="#scale">The numbers</a><a href="#channels">How it spreads</a><a href="#cases">Case files</a><a href="#outlook">2027 outlook</a>
+      <a href="#trust">Why it works</a><a href="#scale">The numbers</a><a href="#channels">How it spreads</a><a href="#cases">Case files</a><a href="#outlook">2027 outlook</a>
     </nav>
   </header>
   <main class="wrap" id="main">
     <section class="hero" aria-labelledby="title">
       <div>
         <p class="label">Phishing field report / December 2026</p>
-        <h1 id="title">They said they were <em>support.</em></h1>
-        <p class="lede">A victim in Washington, D.C., thought someone was helping secure his accounts. The people offering help were behind the theft. Start with the Malone Lam case, then see how the same abuse of trust shows up in fake invoices, recovery scams, and video calls.</p>
+        <h1 id="title">Why phishing <em>works.</em></h1>
+        <p class="lede">A delivery text, a fake invoice, and a call from someone posing as support can all be phishing. This report looks at how these scams reach people, why the requests seem believable, and what you can check before sending money or granting access.</p>
         <p class="label" style="margin-top: 1rem">By Ali0w-KEEPTHENORMALNAME</p>
-        <div class="actions"><a class="cta" href="#lam">Open the case ↓</a><a href="Ali0w-phishing-research-2026-2027.md">Read the Markdown report</a></div>
+        <div class="actions"><a class="cta" href="#cases">Explore the cases ↓</a><a href="Ali0w-phishing-research-2026-2027.md">Read the Markdown report</a></div>
       </div>
-      <aside class="evidence" aria-label="Featured case: Malone Lam">
-        <p class="label">Case file 01 / Washington, D.C.</p>
+      <aside class="evidence" aria-label="APWG phishing data for the third quarter of 2026">
+        <p class="label">Phishing by the numbers / Q3 2026</p>
         <svg viewBox="0 0 400 122" aria-hidden="true" focusable="false">
           <defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#424941"/></pattern></defs>
           <path fill="url(#grid)" d="M0 0h400v122H0z"/>
           <path d="M0 68h49l13-20 17 35 15-15h48l14-10 15 10h40l11-34 20 60 15-26h55l16-15 17 15h43" stroke="currentColor" stroke-width="2" fill="none"/>
           <circle cx="388" cy="68" r="5" fill="currentColor"/>
         </svg>
-        <p class="label accent">Taken in one August 2024 theft</p>
-        <p class="amount">4,100+ BTC</p>
-        <p class="muted">About $240 million, as reported by AP.</p>
-        <a href="#src-lam">See the case sources ↓</a>
+        <p class="label accent">Reported phishing sites</p>
+        <p class="amount">1.24 million</p>
+        <p class="muted">APWG counts sites. One site can appear in many messages.</p>
+        <a href="#scale">See what the numbers count ↓</a>
       </aside>
     </section>
 
-    <section class="section" id="lam" aria-labelledby="lam-title">
+    <section class="section" id="trust" aria-labelledby="trust-title">
       <div class="heading">
-        <p class="label accent">01 / Featured case</p>
-        <h2 id="lam-title">The Malone Lam case</h2>
-        <p class="lede">The request felt like a response to an emergency. That’s what makes this case worth reading alongside the bulk-phishing numbers.</p>
+        <p class="label accent">01 / Why people trust the request</p>
+        <h2 id="trust-title">It feels familiar.</h2>
+        <p class="lede">A real application number or an expected payment can make a fake request fit right into your day. The detail may be accurate even when the sender has no authority to ask.</p>
       </div>
       <div class="stack">
         <div class="evidence">
           <div class="tabs" id="case-tabs" hidden>
-            <button type="button" id="tab-victim" data-panel="victim-view">What the victim saw</button>
-            <button type="button" id="tab-record" data-panel="public-record">What the record shows</button>
+            <button type="button" id="tab-message" data-panel="message-view">What you see</button>
+            <button type="button" id="tab-check" data-panel="verify-view">What to check</button>
           </div>
-          <div class="perspective stack" id="victim-view">
-            <h3>Someone appeared to be helping.</h3>
-            <p class="muted">The contact looked like support responding to an account security problem. The apparent authority came from the people making the request. Ending the interaction and contacting support through a known app or bookmark would have provided an independent check.</p>
+          <div class="perspective stack" id="message-view">
+            <h3>The invoice has your details.</h3>
+            <p class="muted">In one FBI advisory, people waiting on zoning permits received invoices that cited their real application numbers or property addresses. Some arrived while the applicants were already talking with local officials. <a href="https://www.ic3.gov/PSA/2026/PSA260309">Read the advisory</a></p>
           </div>
-          <div class="perspective stack" id="public-record">
-            <h3>The people offering help were impostors.</h3>
-            <p class="muted">Lam and his accomplices used impersonation and social engineering in the theft of more than 4,100 bitcoin. AP reported the single-victim theft at about $240 million. Estimates in other accounts can differ by valuation and by which victims or conduct they cover. <a href="#src-lam">Sources</a></p>
+          <div class="perspective stack" id="verify-view">
+            <h3>Does the planning office say you owe it?</h3>
+            <p class="muted">Get the planning office’s number from its official site and ask whether the invoice is real. The application number helps the office find your file. It doesn’t prove who sent the email.</p>
           </div>
         </div>
-        <div class="timed"><span class="label accent">Aug ’24</span><div><h3>One victim, more than 4,100 bitcoin</h3><p>The group’s approach presented the interaction as account security help.</p></div></div>
-        <div class="timed"><span class="label accent">Sep ’26</span><div><h3>Lam pleads guilty</h3><p>Federal prosecutors announced the guilty plea in Washington, D.C. Their headline describes the broader racketeering enterprise. <a href="#src-lam">Sources</a></p></div></div>
       </div>
     </section>
 
@@ -239,11 +235,6 @@
         <p class="lede">Public case reporting and industry telemetry. The cases illustrate different ways trust was used; they aren’t a representative sample.</p>
       </div>
       <div class="stack">
-        <h3 id="src-lam">The Lam case</h3>
-        <ul class="refs">
-          <li><a href="https://news.google.com/rss/articles/CBMivwFBVV95cUxOWWFuRTA4eEJOenRCdF8weWJpb0kxNmFjbzVsVzZuVHFsb1RIdmQ2TzBGWWtHdnNvWUVzQkJvWEM2UG9NNk1aWk1DY095MVNmYXpCamhqRUprMnRRc25OVUxWWnlicEZ3WEVfV3RVeFVaeFBGMzJqem5ObFgyMnVxSTRBbkNBRzFfTU1TcFFaMXdxcWRNR1pReWpadTVOSDdWbjdZUXdwd2poNlJxdGxrbjRwaGxwOFNpaU9jWEtTNA?oc=5">U.S. Department of Justice: guilty plea in cryptocurrency racketeering case</a></li>
-          <li><a href="https://news.google.com/rss/articles/CBMingFBVV95cUxPeWVtZG4xY0p3VnlIa3REdmNfLTlxR3EwTG05MHRJTGFYZDU4SnVzWkZVLWxKUENFRFl0bkltRVRuakFYb2s4aF9MVTJ0cDMwTTFfbGJpbFllTXZLQzdDVV9SaW1jV0xYMU5RMU1jS3paUWV5UzdPUlRFRUt5MGpmVFB2VTRjMTktN0JHb1hyU2lCb1BLd044c3FZOUdYQQ?oc=5">Associated Press: the D.C. victim’s bitcoin theft, September 2026</a></li>
-        </ul>
         <h3 id="src-numbers">The data</h3>
         <p>APWG reports: <a href="https://docs.apwg.org/reports/apwg_trends_report_q1_2026.pdf">Q1</a> · <a href="https://docs.apwg.org/reports/apwg_trends_report_q2_2026.pdf">Q2</a> · <a href="https://docs.apwg.org/reports/apwg_trends_report_q3_2026.pdf">Q3</a>. Also see the <a href="https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf">FBI IC3 2025 annual report</a>.</p>
         <p><a href="Ali0w-phishing-research-2026-2027.md">Full research report, methodology and source list (.md)</a></p>
@@ -266,7 +257,7 @@
     }
 
     tabList.setAttribute("role", "tablist");
-    tabList.setAttribute("aria-label", "Perspectives on the Malone Lam case");
+    tabList.setAttribute("aria-label", "What to look for in a suspicious request");
     for (const tab of tabs) {
       const panel = document.getElementById(tab.dataset.panel);
       tab.setAttribute("role", "tab");
