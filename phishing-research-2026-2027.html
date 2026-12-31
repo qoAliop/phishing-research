@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An interactive field report on phishing in 2026, the Malone Lam bitcoin theft, and what to watch in 2027.">
+  <meta name="author" content="Ali0w-KEEPTHENORMALNAME">
+  <title>False Signal — Phishing in 2026</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #141716;
+      --panel: #1d211f;
+      --text: #f3f0e6;
+      --muted: #b9bcb1;
+      --line: #424941;
+      --crimson: #ff3b30;
+      --blood: #b5121b;
+      --blood-highlight: #c42026;
+      --gold: #efc66d;
+      --mono: ui-monospace, "Courier New", monospace;
+      --serif: Georgia, "Times New Roman", serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 1rem/1.65 system-ui, sans-serif; }
+    a { color: var(--crimson); text-underline-offset: .22em; }
+    :focus-visible { outline: 2px solid var(--crimson); outline-offset: 5px; }
+    [hidden] { display: none !important; }
+    h1, h2, h3, p { margin: 0; }
+    h1, h2 { font-family: var(--serif); font-weight: 400; line-height: .98; letter-spacing: -.045em; }
+    h2 { font-size: clamp(2.5rem, 5.5vw, 4.75rem); }
+    h3 { line-height: 1.25; }
+    .wrap { width: min(1120px, calc(100% - 3rem)); margin-inline: auto; }
+    .label { color: var(--muted); font: 700 .73rem/1.5 var(--mono); letter-spacing: .13em; text-transform: uppercase; }
+    .accent { color: var(--crimson); }
+    .muted, .lede { color: var(--muted); }
+    .lede { max-width: 59ch; font-size: 1.08rem; }
+    .skip { position: absolute; top: .75rem; left: 1rem; padding: .5rem 1rem; background: var(--bg); transform: translateY(-150%); }
+    .skip:focus { transform: none; }
+    .top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .85rem 2rem; padding-block: 1.25rem; border-bottom: 1px solid var(--line); }
+    .brand { color: var(--text); text-decoration: none; font: 700 .93rem var(--mono); letter-spacing: .13em; }
+    .brand span { color: var(--crimson); margin-right: .45rem; }
+    nav { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; }
+    nav a { color: var(--muted); font-size: .85rem; text-decoration: none; }
+    nav a:hover { color: var(--crimson); text-decoration: underline; }
+    .hero { display: grid; grid-template-columns: 1.35fr 1fr; align-items: end; gap: clamp(2rem, 7vw, 6rem); padding-block: clamp(3.5rem, 9vw, 8rem); }
+    .hero h1 { font-size: clamp(3.9rem, 9vw, 8rem); margin-block: .9rem 1.35rem; }
+    .hero h1 em { color: var(--blood-highlight); font-weight: 400; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .85rem 1.3rem; margin-top: 1.7rem; }
+    .cta { display: inline-block; color: var(--text); background: var(--blood); padding: .65rem 1rem; font-weight: 750; text-decoration: none; }
+    .cta:hover { background: var(--blood-highlight); }
+    .evidence { padding: clamp(1.25rem, 4vw, 2rem); background: var(--panel); border: 1px solid var(--line); }
+    .evidence svg { width: 100%; height: auto; display: block; margin: .8rem 0 1.25rem; color: var(--blood-highlight); }
+    .amount { color: var(--gold); font: 400 clamp(3rem, 7vw, 5.25rem)/1 var(--serif); letter-spacing: -.05em; margin-block: .45rem; }
+    .evidence a { font-size: .82rem; }
+    .section { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); gap: 2rem clamp(2rem, 7vw, 5.5rem); padding-block: clamp(3.2rem, 7vw, 6rem); border-top: 1px solid var(--line); }
+    .heading h2 { margin: .7rem 0 1rem; }
+    .stack > * + * { margin-top: 1rem; }
+    .timed { display: grid; grid-template-columns: auto 1fr; gap: .8rem 1rem; padding: 1rem 0; border-bottom: 1px solid var(--line); }
+    .timed h3 { margin-bottom: .3rem; }
+    .timed p, details p { color: var(--muted); }
+    .tabs { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+    button { font: inherit; color: var(--text); background: var(--panel); border: 1px solid var(--line); padding: .55rem .8rem; cursor: pointer; }
+    button:hover { border-color: var(--crimson); }
+    button[aria-selected="true"], button[aria-pressed="true"] { background: var(--blood); color: var(--text); border-color: var(--blood-highlight); }
+    .perspective { min-height: 7.5rem; }
+    .chart { list-style: none; padding: 0; margin: 0; }
+    .chart li { display: grid; grid-template-columns: 2.3rem minmax(0, 1fr) 6.25rem; gap: .7rem; align-items: center; margin-bottom: 1rem; }
+    .chart strong { font: 700 .9rem var(--mono); text-align: right; }
+    .bar { background: #342223; height: 1.45rem; }
+    .bar span { display: block; height: 100%; background: var(--blood-highlight); }
+    .chart li:nth-child(1) .bar span { opacity: .58; }
+    .chart li:nth-child(2) .bar span { opacity: .78; }
+    details { border: 1px solid var(--line); background: var(--panel); }
+    details + details { margin-top: .65rem; }
+    summary { cursor: pointer; padding: .85rem 1rem; font-weight: 650; }
+    summary::marker { color: var(--crimson); }
+    details[open] summary { color: var(--crimson); }
+    .detail { padding: 0 1rem 1rem; }
+    .detail > * + * { margin-top: .6rem; }
+    .detail a, .refs a { overflow-wrap: anywhere; }
+    .quiz { padding: 1rem; border: 1px solid var(--line); }
+    .quiz button { text-align: left; }
+    .quiz .tabs { margin-top: .8rem; }
+    .quiz-output { min-height: 3.3em; color: var(--crimson); }
+    .refs { margin: .25rem 0 0; padding-left: 1.25rem; }
+    .refs li + li { margin-top: .55rem; }
+    footer { border-top: 1px solid var(--line); padding-block: 1.75rem; color: var(--muted); }
+    @media (max-width: 720px) {
+      .hero, .section { grid-template-columns: 1fr; }
+      .hero h1 { font-size: clamp(3.35rem, 12vw, 5.75rem); }
+      .perspective { min-height: 0; }
+    }
+    @media (max-width: 390px) {
+      .wrap { width: calc(100% - 2rem); }
+      .chart li { grid-template-columns: 2rem minmax(0, 1fr) 5.5rem; gap: .45rem; }
+      .chart strong { font-size: .78rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the report</a>
+  <header class="wrap top" id="top">
+    <a class="brand" href="#top"><span aria-hidden="true">◆</span>FALSE SIGNAL</a>
+    <nav aria-label="Report sections">
+      <a href="#lam">The Lam case</a><a href="#scale">The numbers</a><a href="#channels">How it spreads</a><a href="#cases">Case files</a><a href="#outlook">2027 outlook</a>
+    </nav>
+  </header>
+  <main class="wrap" id="main">
+    <section class="hero" aria-labelledby="title">
+      <div>
+        <p class="label">Phishing field report / December 2026</p>
+        <h1 id="title">They said they were <em>support.</em></h1>
+        <p class="lede">A victim in Washington, D.C., thought someone was helping secure his accounts. The people offering help were behind the theft. Start with the Malone Lam case, then see how the same abuse of trust shows up in fake invoices, recovery scams, and video calls.</p>
+        <p class="label" style="margin-top: 1rem">By Ali0w-KEEPTHENORMALNAME</p>
+        <div class="actions"><a class="cta" href="#lam">Open the case ↓</a><a href="phishing-research-2026-2027.md">Read the Markdown report</a></div>
+      </div>
+      <aside class="evidence" aria-label="Featured case: Malone Lam">
+        <p class="label">Case file 01 / Washington, D.C.</p>
+        <svg viewBox="0 0 400 122" aria-hidden="true" focusable="false">
+          <defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#424941"/></pattern></defs>
+          <path fill="url(#grid)" d="M0 0h400v122H0z"/>
+          <path d="M0 68h49l13-20 17 35 15-15h48l14-10 15 10h40l11-34 20 60 15-26h55l16-15 17 15h43" stroke="currentColor" stroke-width="2" fill="none"/>
+          <circle cx="388" cy="68" r="5" fill="currentColor"/>
+        </svg>
+        <p class="label accent">Taken in one August 2024 theft</p>
+        <p class="amount">4,100+ BTC</p>
+        <p class="muted">About $240 million, as reported by AP.</p>
+        <a href="#src-lam">See the case sources ↓</a>
+      </aside>
+    </section>
+
+    <section class="section" id="lam" aria-labelledby="lam-title">
+      <div class="heading">
+        <p class="label accent">01 / Featured case</p>
+        <h2 id="lam-title">The Malone Lam case</h2>
+        <p class="lede">The request felt like a response to an emergency. That’s what makes this case worth reading alongside the bulk-phishing numbers.</p>
+      </div>
+      <div class="stack">
+        <div class="evidence">
+          <div class="tabs" id="case-tabs" hidden>
+            <button type="button" id="tab-victim" data-panel="victim-view">What the victim saw</button>
+            <button type="button" id="tab-record" data-panel="public-record">What the record shows</button>
+          </div>
+          <div class="perspective stack" id="victim-view">
+            <h3>Someone appeared to be helping.</h3>
+            <p class="muted">The contact looked like support responding to an account security problem. The apparent authority came from the people making the request. Ending the interaction and contacting support through a known app or bookmark would have provided an independent check.</p>
+          </div>
+          <div class="perspective stack" id="public-record">
+            <h3>The people offering help were impostors.</h3>
+            <p class="muted">Lam and his accomplices used impersonation and social engineering in the theft of more than 4,100 bitcoin. AP reported the single-victim theft at about $240 million. Estimates in other accounts can differ by valuation and by which victims or conduct they cover. <a href="#src-lam">Sources</a></p>
+          </div>
+        </div>
+        <div class="timed"><span class="label accent">Aug ’24</span><div><h3>One victim, more than 4,100 bitcoin</h3><p>The group’s approach presented the interaction as account security help.</p></div></div>
+        <div class="timed"><span class="label accent">Sep ’26</span><div><h3>Lam pleads guilty</h3><p>Federal prosecutors announced the guilty plea in Washington, D.C. Their headline describes the broader racketeering enterprise. <a href="#src-lam">Sources</a></p></div></div>
+      </div>
+    </section>
+
+    <section class="section" id="scale" aria-labelledby="scale-title">
+      <div class="heading">
+        <p class="label accent">02 / The numbers</p>
+        <h2 id="scale-title">1.24 million what?</h2>
+        <p class="lede">APWG counted reported phishing sites. A single site can sit behind thousands of links. The figures don’t tell us how many people clicked or paid.</p>
+      </div>
+      <div class="evidence stack">
+        <p class="label">APWG / reported unique phishing sites</p>
+        <ul class="chart" aria-label="Quarterly counts of reported phishing sites in 2026">
+          <li><span class="label">Q1</span><span class="bar" aria-hidden="true"><span style="width:78.2%"></span></span><strong>971,181</strong></li>
+          <li><span class="label">Q2</span><span class="bar" aria-hidden="true"><span style="width:86.2%"></span></span><strong>1,069,681</strong></li>
+          <li><span class="label">Q3</span><span class="bar" aria-hidden="true"><span style="width:100%"></span></span><strong>1,241,471</strong></li>
+        </ul>
+        <details>
+          <summary>Why not compare this with FBI complaint totals?</summary>
+          <div class="detail"><p>APWG counts sites it learns about. IC3 counts submitted complaints and assigns each one a crime category. One complaint may cover several contacts, and a fraud that started with phishing might be classified as something else. Adding the numbers would combine different units.</p><a href="#src-numbers">See the reports</a></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="section" id="channels" aria-labelledby="channels-title">
+      <div class="heading">
+        <p class="label accent">03 / Distribution</p>
+        <h2 id="channels-title">How it reaches you</h2>
+        <p class="lede">You might see an ad, move to a chat, then get asked to approve access. Each step can look ordinary on its own.</p>
+      </div>
+      <div>
+        <details open><summary>Email and texts</summary><div class="detail"><p>Broad waves borrow everyday reasons to act, like a delivery update. Narrower campaigns borrow your own context, like a pending zoning permit. Check the issue in the official portal.</p><a href="https://www.ic3.gov/PSA/2026/PSA260309">FBI: fake permit invoices</a></div></details>
+        <details><summary>Ads, search and social</summary><div class="detail"><p>A person can land on a fake offer without receiving a message at all. The FBI found imitation FIFA sites before the 2026 World Cup. For tickets, start at the official homepage and follow its purchase links.</p><a href="https://www.ic3.gov/PSA/2026/PSA260527">FBI: FIFA impersonation</a></div></details>
+        <details><summary>Calls and private messages</summary><div class="detail"><p>A caller can create urgency and stay on the line while you act. Some campaigns use synthetic voices. Hang up and start a new call from an independently verified number.</p><a href="https://www.ic3.gov/PSA/2026/PSA260917">FBI: government impersonation</a></div></details>
+        <details><summary>Real approval screen, false request</summary><div class="detail"><p>A genuine provider can display an app permission request that came from an impostor. Before approving it, confirm who asked, which app is requesting access, and why. If you already approved it, review and revoke unfamiliar access; changing a password alone may leave that grant in place.</p><a href="https://www.ic3.gov/PSA/2026/PSA260901">FBI: consent phishing</a></div></details>
+        <details><summary>Where criminal operators trade and coordinate</summary><div class="detail"><p>Public investigations describe private messaging communities, marketplaces trading stolen data, and services that provide phishing infrastructure to multiple operators. The LabHost and Genesis Market takedowns are evidence that these arrangements existed; they don’t tell us how much of today’s activity goes through any particular community.</p><p><a href="https://www.ic3.gov/CSA/2025/250429.pdf">FBI: LabHost</a> · <a href="https://www.europol.europa.eu/media-press/newsroom/news/takedown-of-notorious-hacker-marketplace-selling-your-identity-to-criminals">Europol: Genesis Market</a></p></div></details>
+      </div>
+    </section>
+
+    <section class="section" id="cases" aria-labelledby="cases-title">
+      <div class="heading">
+        <p class="label accent">04 / Compare the cases</p>
+        <h2 id="cases-title">What made it believable?</h2>
+        <p class="lede">An accurate permit number. A home purchase already in progress. Several familiar faces. Tap a case to see what the source actually confirms.</p>
+      </div>
+      <div class="stack">
+        <div>
+          <details><summary>Fake permit fees · March 2026</summary><div class="detail"><p>Applicants with real planning or zoning requests received fake invoices citing genuine details. The FBI identified victims nationwide but didn’t publish individual losses.</p><a href="https://www.ic3.gov/PSA/2026/PSA260309">Read the FBI advisory</a></div></details>
+          <details><summary>Fake FBI recovery offer · July 2026</summary><div class="detail"><p>A victim told scammers they planned to report the fraud. Later, someone posing as an FBI agent contacted them with a link to supposedly update the complaint. The advisory describes the contact; it doesn’t establish a second loss in that example.</p><a href="https://www.ic3.gov/PSA/2026/PSA260720">Read the FBI advisory</a></div></details>
+          <details><summary>The $449,000 closing wire · August 2025</summary><div class="detail"><p>Homebuyers were already expecting to wire money when an email came in impersonating their attorneys. They sent more than $449,000. The receiving bank put the funds on hold; the FBI report doesn’t say whether the buyers got the money back.</p><a href="https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf#page=23">Read the FBI case summary, p. 23</a></div></details>
+          <details><summary>A meeting full of familiar faces · Hong Kong, 2024</summary><div class="detail"><p>An employee doubted a message about a confidential transaction. A video call with what appeared to be several colleagues settled those doubts. Police said the apparent colleagues were deepfakes. The employee transferred HK$200 million.</p><a href="https://edition.cnn.com/2024/02/04/asia/deepfake-cfo-scam-hong-kong-intl-hnk/index.html">Read CNN’s reporting from the police briefing</a></div></details>
+        </div>
+        <div class="quiz" id="closing-quiz" hidden>
+          <h3>You’re at the closing table.</h3>
+          <p class="muted">An email says the wiring details changed. What do you do?</p>
+          <div class="tabs" aria-label="Choose how to verify the transfer">
+            <button type="button" aria-pressed="false" data-feedback="A reply stays in the same email thread. If the sender is an impostor or the mailbox is compromised, that gives you no independent confirmation.">Reply to the email</button>
+            <button type="button" aria-pressed="false" data-feedback="A number in the new email might belong to whoever sent the false instructions. Find your closing agent’s number in records you already trusted.">Call the number it lists</button>
+            <button type="button" aria-pressed="false" data-feedback="That’s the independent check: use a number you verified before this message and confirm the payment details before moving the money.">Call a number you already trust</button>
+          </div>
+          <p class="quiz-output" id="quiz-feedback" role="status">Pick an option to see what it verifies.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="outlook" aria-labelledby="outlook-title">
+      <div class="heading">
+        <p class="label accent">05 / Outlook</p>
+        <h2 id="outlook-title">What to watch in 2027</h2>
+        <p class="lede">Three things to track, based on the evidence through December 31, 2026.</p>
+      </div>
+      <div>
+        <div class="timed"><span class="label accent">01</span><div><h3>Where the conversation moves</h3><p>Record the first contact, every channel change, and where the payment or approval request finally appeared.</p></div></div>
+        <div class="timed"><span class="label accent">02</span><div><h3>What the person was asked to approve</h3><p>Track deceptive app or device approvals separately from cases involving stolen passwords.</p></div></div>
+        <div class="timed"><span class="label accent">03</span><div><h3>How often synthetic media is confirmed</h3><p>Keep confirmed voice or video impersonation separate from suspected use. A convincing call might be a human impersonator.</p></div></div>
+      </div>
+    </section>
+
+    <section class="section" id="sources" aria-labelledby="sources-title">
+      <div class="heading">
+        <p class="label accent">06 / Follow the evidence</p>
+        <h2 id="sources-title">Sources &amp; notes</h2>
+        <p class="lede">Public case reporting and industry telemetry. The cases illustrate different ways trust was used; they aren’t a representative sample.</p>
+      </div>
+      <div class="stack">
+        <h3 id="src-lam">The Lam case</h3>
+        <ul class="refs">
+          <li><a href="https://news.google.com/rss/articles/CBMivwFBVV95cUxOWWFuRTA4eEJOenRCdF8weWJpb0kxNmFjbzVsVzZuVHFsb1RIdmQ2TzBGWWtHdnNvWUVzQkJvWEM2UG9NNk1aWk1DY095MVNmYXpCamhqRUprMnRRc25OVUxWWnlicEZ3WEVfV3RVeFVaeFBGMzJqem5ObFgyMnVxSTRBbkNBRzFfTU1TcFFaMXdxcWRNR1pReWpadTVOSDdWbjdZUXdwd2poNlJxdGxrbjRwaGxwOFNpaU9jWEtTNA?oc=5">U.S. Department of Justice: guilty plea in cryptocurrency racketeering case</a></li>
+          <li><a href="https://news.google.com/rss/articles/CBMingFBVV95cUxPeWVtZG4xY0p3VnlIa3REdmNfLTlxR3EwTG05MHRJTGFYZDU4SnVzWkZVLWxKUENFRFl0bkltRVRuakFYb2s4aF9MVTJ0cDMwTTFfbGJpbFllTXZLQzdDVV9SaW1jV0xYMU5RMU1jS3paUWV5UzdPUlRFRUt5MGpmVFB2VTRjMTktN0JHb1hyU2lCb1BLd044c3FZOUdYQQ?oc=5">Associated Press: the D.C. victim’s bitcoin theft, September 2026</a></li>
+        </ul>
+        <h3 id="src-numbers">The data</h3>
+        <p>APWG reports: <a href="https://docs.apwg.org/reports/apwg_trends_report_q1_2026.pdf">Q1</a> · <a href="https://docs.apwg.org/reports/apwg_trends_report_q2_2026.pdf">Q2</a> · <a href="https://docs.apwg.org/reports/apwg_trends_report_q3_2026.pdf">Q3</a>. Also see the <a href="https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf">FBI IC3 2025 annual report</a>.</p>
+        <p><a href="phishing-research-2026-2027.md">Full research report, methodology and source list (.md)</a></p>
+        <p class="muted">If a payment has already gone out, contact your bank or payment provider through its official fraud channel immediately. Save the messages and transaction records. U.S. reports can be filed at <a href="https://www.ic3.gov/">IC3.gov</a>.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><p class="label">False Signal / 2026 evidence · 2027 outlook <a href="#top">↑ Back to top</a></p></footer>
+  <script>
+    const tabList = document.getElementById("case-tabs");
+    const tabs = [...tabList.querySelectorAll("button")];
+
+    function selectTab(activeTab) {
+      for (const tab of tabs) {
+        const selected = tab === activeTab;
+        tab.setAttribute("aria-selected", String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+        document.getElementById(tab.dataset.panel).hidden = !selected;
+      }
+    }
+
+    tabList.setAttribute("role", "tablist");
+    tabList.setAttribute("aria-label", "Perspectives on the Malone Lam case");
+    for (const tab of tabs) {
+      const panel = document.getElementById(tab.dataset.panel);
+      tab.setAttribute("role", "tab");
+      tab.setAttribute("aria-controls", panel.id);
+      panel.setAttribute("role", "tabpanel");
+      panel.setAttribute("aria-labelledby", tab.id);
+      panel.tabIndex = 0;
+      tab.addEventListener("click", () => selectTab(tab));
+    }
+    tabList.addEventListener("keydown", (event) => {
+      const index = tabs.indexOf(event.target);
+      const next = {
+        ArrowLeft: (index + tabs.length - 1) % tabs.length,
+        ArrowRight: (index + 1) % tabs.length,
+        Home: 0,
+        End: tabs.length - 1,
+      }[event.key];
+      if (next === undefined || index === -1) return;
+      event.preventDefault();
+      selectTab(tabs[next]);
+      tabs[next].focus();
+    });
+    selectTab(tabs[0]);
+    tabList.hidden = false;
+
+    const quiz = document.getElementById("closing-quiz");
+    const choices = [...quiz.querySelectorAll("button")];
+    const feedback = document.getElementById("quiz-feedback");
+    for (const choice of choices) {
+      choice.addEventListener("click", () => {
+        for (const other of choices) {
+          other.setAttribute("aria-pressed", String(choice === other));
+        }
+        feedback.textContent = choice.dataset.feedback;
+      });
+    }
+    quiz.hidden = false;
+  </script>
+</body>
+</html>
