@@ -1,7 +1,5 @@
 # Modern phishing: what 2026 shows and what to watch in 2027
 
-By **Ali0w-KEEPTHENORMALNAME**
-
 Homebuyers in the U.S. got an email that looked like it came from their attorneys. They were closing on a home and already expected to send a large wire. They sent more than $449,000 before learning the email was fake. [4, p. 23]
 
 That case points to a problem with the usual advice to look for something odd. The transfer itself made sense. So did a planning fee for someone waiting on a permit, or a meeting with people who looked and sounded like colleagues. In each case, the useful question was: Can I confirm this request somewhere other than the place it came from?
