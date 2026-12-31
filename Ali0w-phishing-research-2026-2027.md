@@ -12,13 +12,15 @@ This report covers public evidence available through December 31, 2026. It draws
 
 | Source and period | What the source measured | What it found |
 | --- | --- | --- |
-| APWG, Q1–Q3 2026 [1–3] | Reported unique phishing sites, called “attacks” by APWG | 971,181 in Q1; 1,069,681 in Q2; 1,241,471 in Q3. Q3 was about 16% above Q2. |
+| APWG, Q1–Q3 2026 [1–3, p. 3] | Quarterly totals based on monthly counts of unique reported phishing sites | 971,181 in Q1; 1,069,681 in Q2; 1,241,471 in Q3. Q3 was about 16% above Q2. |
 | Crane Authentication, in APWG Q2 [2, p. 4] | Telephone-based fraud in one contributor’s observations | From Q1 to Q2, text phishing rose 40% and voice phishing rose 20%. |
 | ZeroFox, in APWG Q3 [3, pp. 9–11] | Detected social-platform threats, including impersonation and other categories | Threat volume rose across the platforms it tracked. Detected malicious ads across Meta properties grew 97% quarter over quarter in this dataset. |
-| FBI IC3, calendar year 2025 [4] | Complaints classified as phishing/spoofing and associated reported losses | 191,561 complaints and $215.8 million in reported losses. |
-| FBI IC3, January 2025–July 2026 [5] | Complaints about law-enforcement or government impersonation scams | Nearly 61,000 complaints and more than $1.6 billion in reported losses. Many started by phone. |
+| FBI IC3, calendar year 2025 [4] | Complaints classified as phishing/spoofing and associated reported losses | 191,561 complaints and $215.8 million in reported losses in 2025. |
+| FBI IC3, January 2025–July 2026 [5] | Complaints about law-enforcement or government impersonation, a category broader than phishing | Nearly 61,000 complaints and more than $1.6 billion in reported losses over that period. Many started by phone. |
 
-APWG counted 1.24 million reported phishing sites in the third quarter of 2026. A single site can show up in many messages, so that number doesn’t tell us how many people got a message, clicked, or paid. The FBI counts complaints, and one complaint can cover several contacts. Adding the two figures wouldn’t give a useful total. APWG’s coverage can also change over time, and the FBI assigns each complaint one crime type. A case that began with phishing might end up under a different category.
+APWG’s 1.24 million figure for Q3 2026 combines three monthly counts. The reports don’t say whether they remove repeat sites across months. One site can also show up in many messages, so the figure doesn’t tell us how many campaigns ran or how many people got a message, clicked, or paid. The FBI counts complaints, which can cover several contacts, and assigns each one a crime type. A case that began with phishing might end up under a different category.
+
+The table uses APWG’s published quarterly totals. In Q2, its three monthly figures add up to 1,069,682, one higher than its published total. The difference doesn’t change the rounded comparison.
 
 ## 2. How campaigns reach many people
 
@@ -27,9 +29,10 @@ APWG counted 1.24 million reported phishing sites in the third quarter of 2026. 
 | **Email and text** | Shipment updates give bulk messages a familiar reason to ask you to act. APWG’s Q3 report described a spike in shipping-related phishing, driven in part by shared phishing services. Smaller campaigns can be more specific: the FBI found fake invoices with accurate details from real permit applications. [3, 6] | Open the retailer, carrier, or government site yourself and see whether it shows the same issue. |
 | **Social feeds, ads, and search** | An ad can reach someone without the sender ever getting their contact details. Before the 2026 World Cup, the FBI found fake FIFA sites collecting personal data and selling bogus tickets or hospitality packages. It warned that sponsored search results could lead to imitators. [2, 3, 7] | Start from the official homepage or app and follow its purchase links. |
 | **Calls, voice notes, and private messages** | Government impersonators mainly reached victims by unsolicited calls in one FBI advisory. In a different campaign, people got texts and AI-generated voice messages from someone posing as a senior U.S. official. A call or private chat gives a scammer a chance to talk someone through the request. [5, 8] | End the call or chat. Call back using a number you already trust or get directly from the institution. |
-| **Workplace account approvals** | A fake request can lead to a real approval screen. In one 2026 FBI advisory, people were asked to let an untrusted app into their account, where it could gain access to mail and other data. [9] | Ask who needs the app, why they need it, and what it will be allowed to read or do. |
 
-These channels can show up in the same scam. Someone might see an offer in an ad, discuss it in private chat, and only then get asked to send money or grant access. If you look only at the final request, you miss the earlier conversations that gave it credibility. The sources don’t show which channel reaches the most people worldwide.
+The first contact and the final request can come through different channels. The FBI recovery-scam advisory describes several ways outreach began and a case in which the conversation continued on messaging apps. It doesn’t establish a typical route or show which channel reaches the most people worldwide. [13]
+
+What the person is asked to do is a separate question. A message may lead to a real account approval screen for an app the sender controls. Before granting access, confirm who needs the app, why they need it, and what it will be allowed to read or do. [9]
 
 ## 3. Where criminal groups exchange information and services
 
@@ -51,9 +54,13 @@ Imagine you’re waiting on a zoning permit and an email arrives with your real 
 
 A victim told the scammers they planned to report the fraud. Later, someone posing as an FBI agent got in touch and sent a link that supposedly let the victim update their complaint. The FBI described the contact without saying whether the victim lost money a second time. In another example from the same advisory, a fake video of an FBI leader directed viewers to a bogus complaint form. If someone contacts you about a complaint or promises to get your money back, go to [IC3.gov](https://www.ic3.gov/) yourself. [13]
 
-### Homebuyers wired more than $449,000 — U.S., August 2025
+### Homebuyers wired more than $449,000 — U.S., complaint received August 2025
 
 By the time the homebuyers realized the email was fake, they’d already wired more than $449,000. They called their bank, and their complaint reached the FBI’s Recovery Asset Team. The receiving bank found the full amount still in the account and put it on hold. The FBI report doesn’t say whether the buyers got it back. Before a closing wire, call the attorney or closing agent on a number you verified before the email arrived. [4, p. 23]
+
+### Someone posing as support — Washington, D.C., August 18, 2024
+
+In the case featured on the website, the contact appeared to be help securing an account. Federal prosecutors said more than 4,100 bitcoin, valued at over $230 million at the time, was stolen from one victim. On September 8, 2026, prosecutors announced that Malone Lam pleaded guilty to taking part in a racketeering conspiracy. Their plea announcement put the broader enterprise at more than $245 million. That figure covers more than the single August theft. [16, 17]
 
 ### A fake video meeting led to HK$200 million in transfers — Hong Kong, 2024
 
@@ -61,23 +68,25 @@ The finance employee’s first reaction was doubt. A message that appeared to co
 
 ## 5. What to watch in 2027
 
-- **Where the conversation begins and ends.** Reports already describe scams that move across ads, messages, and calls. Record where the person first heard from the scammer and where they were asked for money or access. That gives you something to compare when 2027 reports arrive. [3, 13]
-- **What people are asked to approve.** The FBI warned about deceptive app permissions and device sign-ins in 2026. Track approvals alongside password theft so a change in how attackers get access doesn’t disappear into one broad account-takeover count. [9, 10]
-- **How often investigators confirm a fake voice or video.** The cases show synthetic media can persuade people. IC3’s AI-related totals cover several types of fraud and depend on what people report. Keep confirmed cases separate from suspected ones and from ordinary impersonation. [4, 8, 13, 14]
+If you review phishing reports, here are three details worth recording in 2027. The 2026 evidence shows these patterns occurred; it doesn’t show whether they’ll become more common.
+
+- **Where the conversation begins and ends.** Record first contact, any channel changes, and where the request for money or access appeared. To compare periods, count each incident once and report the share that changed channels among incidents where both endpoints are known. Report the number with missing details separately. [3, 13]
+- **What people are asked to approve.** The FBI warned about deceptive app permissions and device sign-ins in 2026. Among incidents where the type of request is known, track app grants and device approvals separately from requests for credentials. One case can include more than one. [9, 10]
+- **How often investigators confirm a fake voice or video.** Hong Kong police linked a deepfake meeting to an actual transfer. FBI advisories document other uses of synthetic media without establishing that those specific messages led anyone to act. Record investigator-confirmed use separately from suspected use, conventional impersonation, and cases where the method is unknown. IC3’s broader AI-related totals aren’t a count of confirmed deepfakes. [4, 8, 13, 14]
 
 ## 6. What to do if targeted
 
 - **Already sent money?** Call your bank or payment provider on its official fraud line right away. Ask if it can recall the payment or freeze the funds. Save messages, receipts, transaction IDs, and times. Report it to your local authority; in the U.S., you can file at [IC3.gov](https://www.ic3.gov/). [4, 5]
-- **Shared a password or approved an app?** Use a trusted device to contact your provider or security team. Review recent sign-ins, active sessions, and connected apps. Revoke suspicious app access and sessions as appropriate. A password reset may leave an app’s permissions in place. [9, 10]
-- **At work:** Use phishing-resistant MFA such as FIDO/WebAuthn where supported. Decide who can grant app access, and confirm changes to payment details through a separate, established channel. [4, 9, 15]
+- **Shared a password, approved an unfamiliar app, or accepted a sign-in you didn’t start?** For a work account, call IT or security right away and tell them exactly what you entered or approved. For a personal account, use a trusted device to open the provider’s official recovery page. Change any exposed password, revoke unfamiliar sessions and app access, and check that the recovery email and phone are still yours. A password reset alone may leave an app’s permissions in place. [9, 10]
+- **At work:** Use phishing-resistant MFA such as FIDO/WebAuthn where supported. It doesn’t replace limits on who can grant app access or checks on payment changes. Call a number already on file before releasing funds to changed payment details. [4, 9, 15]
 
 ## Sources and method
 
 This is a narrative review of public reports and advisories. The original sources were checked for dates, what each number measures, and what happened in each case. The case selection illustrates different ways scammers gained trust; it doesn’t show how often any one approach succeeds.
 
-1. APWG, [Phishing Activity Trends Report, Q1 2026](https://docs.apwg.org/reports/apwg_trends_report_q1_2026.pdf), May 21, 2026.
-2. APWG, [Phishing Activity Trends Report, Q2 2026](https://docs.apwg.org/reports/apwg_trends_report_q2_2026.pdf), August 28, 2026.
-3. APWG, [Phishing Activity Trends Report, Q3 2026](https://docs.apwg.org/reports/apwg_trends_report_q3_2026.pdf), December 7, 2026.
+1. APWG, [Phishing Activity Trends Report, Q1 2026](https://docs.apwg.org/reports/apwg_trends_report_q1_2026.pdf), May 21, 2026 (report cover date).
+2. APWG, [Phishing Activity Trends Report, Q2 2026](https://docs.apwg.org/reports/apwg_trends_report_q2_2026.pdf), August 28, 2026 (report cover date).
+3. APWG, [Phishing Activity Trends Report, Q3 2026](https://docs.apwg.org/reports/apwg_trends_report_q3_2026.pdf), December 7, 2026 (report cover date).
 4. FBI IC3, [2025 Annual Report](https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf), especially pp. 7–8, 23, 39 and Appendix C.
 5. FBI IC3, [Scammers Impersonating Law Enforcement and Government Officials in Fraud Schemes](https://www.ic3.gov/PSA/2026/PSA260917), September 17, 2026.
 6. FBI IC3, [Criminals Impersonating City and County Officials in Phishing Emails for Planning and Zoning Permits](https://www.ic3.gov/PSA/2026/PSA260309), March 9, 2026.
@@ -90,3 +99,5 @@ This is a narrative review of public reports and advisories. The original source
 13. FBI IC3, [FBI Warns of Scammers Impersonating the IC3](https://www.ic3.gov/PSA/2026/PSA260720), July 20, 2026.
 14. CNN, [Finance worker pays out $25 million after video call with deepfake “chief financial officer”](https://edition.cnn.com/2024/02/04/asia/deepfake-cfo-scam-hong-kong-intl-hnk/index.html), February 4, 2024, based on a Hong Kong police briefing.
 15. CISA, [Implementing Phishing-Resistant MFA](https://www.cisa.gov/sites/default/files/publications/fact-sheet-implementing-phishing-resistant-mfa-508c.pdf).
+16. U.S. Attorney’s Office for the District of Columbia, [Indictment Charges Two in $230 Million Cryptocurrency Scam](https://www.justice.gov/usao-dc/pr/indictment-charges-two-230-million-cryptocurrency-scam), September 2024.
+17. U.S. Attorney’s Office for the District of Columbia, [Singaporean Ringleader of $245 Million Cryptocurrency Racketeering Enterprise Pleads Guilty](https://www.justice.gov/usao-dc/pr/singaporean-ringleader-245-million-cryptocurrency-racketeering-enterprise-pleads-guilty), September 8, 2026.
